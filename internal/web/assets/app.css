@@ -210,6 +210,7 @@ button.danger { color: var(--err); }
   border-radius: var(--radius);
   padding: 13px 16px;
   margin-bottom: 10px;
+  cursor: pointer;
   animation: cardIn 0.18s var(--ease);
   transition: border-color 0.16s var(--ease), background-color 0.2s var(--ease), opacity 0.24s var(--ease), transform 0.24s var(--ease), max-height 0.24s var(--ease), margin-bottom 0.24s var(--ease), padding 0.24s var(--ease);
 }

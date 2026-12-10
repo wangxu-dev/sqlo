@@ -161,6 +161,10 @@ function renderList() {
     testBtn.onclick = () => runInPlaceTest(testBtn, { id: c.id });
     card.querySelector('[data-action="edit"]').onclick = () => openModal(c);
     card.querySelector('[data-action="delete"]').onclick = () => openDeleteModal(c.id);
+    card.onclick = (e) => {
+      if (e.target.closest("button")) return;
+      openModal(c);
+    };
 
     root.appendChild(card);
   }
