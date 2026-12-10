@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>sqlo</title>
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <h1>sqlo</h1>
+      <span class="ver" id="meta-ver"></span>
+    </div>
+    <div class="actions">
+      <button type="button" class="icon-btn" id="btn-theme" aria-label="Theme"></button>
+      <button type="button" class="lang-btn" id="btn-lang">EN</button>
+      <button type="button" class="mcp-btn" id="btn-mcp-copy"></button>
+      <button type="button" class="primary add-btn" id="btn-add"></button>
+    </div>
+  </header>
+
+  <main id="conn-list"></main>
+</div>
+
+<div class="modal-backdrop" id="conn-modal" aria-hidden="true">
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+    <div class="modal-head">
+      <h3 id="dialog-title"></h3>
+      <button type="button" class="icon-btn ghost" id="btn-modal-close" aria-label="Close"></button>
+    </div>
+    <form id="conn-form">
+      <div class="form-grid">
+        <div class="row-2">
+          <label>
+            <span data-i18n="ID">ID</span>
+            <input name="id" id="f-id" required placeholder="local-pg" pattern="[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}">
+          </label>
+          <div class="field">
+            <span class="field-label" data-i18n="Driver">Driver</span>
+            <div class="segmented" id="seg-driver" role="radiogroup">
+              <button type="button" class="seg-btn active" data-value="postgres">PostgreSQL</button>
+              <button type="button" class="seg-btn" data-value="sqlite">SQLite</button>
+            </div>
+          </div>
+        </div>
+        <label>
+          <span>DSN</span>
+          <input name="dsn" id="f-dsn" placeholder="postgres://user:pass@localhost:5432/db">
+        </label>
+        <div class="row-3">
+          <div class="field">
+            <span class="field-label" data-i18n="Mode">Mode</span>
+            <div class="segmented" id="seg-mode" role="radiogroup">
+              <button type="button" class="seg-btn active" data-value="readonly" data-i18n="Read-only">Read-only</button>
+              <button type="button" class="seg-btn" data-value="readwrite" data-i18n="Read-write">Read-write</button>
+            </div>
+          </div>
+          <label>
+            <span data-i18n="Timeout (s)">Timeout (s)</span>
+            <input type="number" name="timeout_seconds" id="f-timeout" min="1" max="300" value="30">
+          </label>
+          <label>
+            <span data-i18n="Max rows">Max rows</span>
+            <input type="number" name="max_rows" id="f-maxrows" min="1" max="5000" value="500">
+          </label>
+        </div>
+        <label>
+          <span data-i18n="Note">Note</span>
+          <input name="description" id="f-desc" data-i18n-placeholder="Optional note for AI" placeholder="Optional note for AI">
+        </label>
+      </div>
+      <div id="modal-status" class="status"></div>
+      <div class="modal-footer">
+        <button type="button" class="with-icon" id="btn-modal-test"></button>
+        <div class="modal-right">
+          <button type="button" id="btn-cancel" data-i18n="Cancel">Cancel</button>
+          <button type="submit" class="primary" id="btn-save" data-i18n="Save">Save</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/i18n.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
