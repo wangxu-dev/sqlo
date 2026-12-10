@@ -260,50 +260,21 @@ button.danger { color: var(--err); }
   color: var(--muted);
 }
 
-/* Sliding Mode Switch on Card */
-.mode-switch {
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+.mode-badge {
+  display: inline-flex;
   align-items: center;
-  width: 112px;
-  height: 24px;
-  padding: 2px;
-  border-radius: 999px;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  cursor: pointer;
-}
-
-.mode-thumb {
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: calc(50% - 2px);
-  height: calc(100% - 4px);
-  border-radius: 999px;
-  background: var(--ro-bg);
-  transition: transform 0.22s var(--spring), background-color 0.2s var(--ease);
-}
-
-.mode-switch.is-rw .mode-thumb {
-  transform: translateX(100%);
-  background: var(--rw-bg);
-}
-
-.mode-opt {
-  position: relative;
-  z-index: 1;
   font-size: 11px;
   font-weight: 600;
-  text-align: center;
-  color: var(--muted);
-  transition: color 0.18s var(--ease);
-  user-select: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--ro-bg);
+  color: var(--ro-fg);
 }
 
-.mode-switch:not(.is-rw) .mode-opt:first-of-type { color: var(--ro-fg); }
-.mode-switch.is-rw .mode-opt:last-of-type { color: var(--rw-fg); }
+.mode-badge.is-rw {
+  background: var(--rw-bg);
+  color: var(--rw-fg);
+}
 
 .conn-meta {
   margin-top: 5px;

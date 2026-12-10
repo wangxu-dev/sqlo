@@ -145,11 +145,7 @@ function renderList() {
           <div class="conn-title">
             <span class="conn-id">${esc(c.id)}</span>
             <span class="badge">${esc(driverLabel(c.driver))}</span>
-            <button type="button" class="mode-switch ${isRW ? "is-rw" : ""}" data-action="toggle" role="switch" aria-checked="${isRW}">
-              <span class="mode-thumb"></span>
-              <span class="mode-opt">${esc(t("Read-only"))}</span>
-              <span class="mode-opt">${esc(t("Read-write"))}</span>
-            </button>
+            <span class="mode-badge ${isRW ? "is-rw" : ""}">${esc(isRW ? t("Read-write") : t("Read-only"))}</span>
           </div>
           <div class="conn-meta">${esc(c.dsn_masked)}</div>
           ${c.description ? `<div class="conn-desc">${esc(c.description)}</div>` : ""}
@@ -161,34 +157,12 @@ function renderList() {
         </div>
       </div>`;
 
-    const toggleBtn = card.querySelector('[data-action="toggle"]');
-    toggleBtn.onclick = () => toggleMode(c, toggleBtn);
     const testBtn = card.querySelector('[data-action="test"]');
     testBtn.onclick = () => runInPlaceTest(testBtn, { id: c.id });
     card.querySelector('[data-action="edit"]').onclick = () => openModal(c);
     card.querySelector('[data-action="delete"]').onclick = () => openDeleteModal(c.id);
 
     root.appendChild(card);
-  }
-}
-
-async function toggleMode(c, btn) {
-  const next = c.mode === "readwrite" ? "readonly" : "readwrite";
-  const prev = c.mode;
-  c.mode = next;
-  btn.classList.toggle("is-rw", next === "readwrite");
-  btn.setAttribute("aria-checked", String(next === "readwrite"));
-
-  try {
-    await api(`/api/connections/${encodeURIComponent(c.id)}/mode`, {
-      method: "POST",
-      body: JSON.stringify({ mode: next }),
-    });
-  } catch (e) {
-    c.mode = prev;
-    btn.classList.toggle("is-rw", prev === "readwrite");
-    btn.setAttribute("aria-checked", String(prev === "readwrite"));
-    showToast(e.message, true);
   }
 }
 
