@@ -41,6 +41,7 @@
           <div class="field">
             <span class="field-label" data-i18n="Driver">Driver</span>
             <div class="segmented" id="seg-driver" role="radiogroup">
+              <div class="seg-indicator"></div>
               <button type="button" class="seg-btn active" data-value="postgres">PostgreSQL</button>
               <button type="button" class="seg-btn" data-value="sqlite">SQLite</button>
             </div>
@@ -54,6 +55,7 @@
           <div class="field">
             <span class="field-label" data-i18n="Mode">Mode</span>
             <div class="segmented" id="seg-mode" role="radiogroup">
+              <div class="seg-indicator"></div>
               <button type="button" class="seg-btn active" data-value="readonly" data-i18n="Read-only">Read-only</button>
               <button type="button" class="seg-btn" data-value="readwrite" data-i18n="Read-write">Read-write</button>
             </div>
@@ -72,15 +74,30 @@
           <input name="description" id="f-desc" data-i18n-placeholder="Optional note for AI" placeholder="Optional note for AI">
         </label>
       </div>
-      <div id="modal-status" class="status"></div>
       <div class="modal-footer">
-        <button type="button" class="with-icon" id="btn-modal-test"></button>
+        <button type="button" class="test-btn" id="btn-modal-test"></button>
         <div class="modal-right">
           <button type="button" id="btn-cancel" data-i18n="Cancel">Cancel</button>
           <button type="submit" class="primary" id="btn-save" data-i18n="Save">Save</button>
         </div>
       </div>
     </form>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="delete-modal" aria-hidden="true">
+  <div class="modal-panel modal-sm" role="dialog" aria-modal="true" aria-labelledby="delete-title">
+    <div class="modal-head">
+      <h3 id="delete-title"></h3>
+      <button type="button" class="icon-btn ghost" id="btn-del-close" aria-label="Close"></button>
+    </div>
+    <div class="modal-footer" style="margin-top: 8px;">
+      <span></span>
+      <div class="modal-right">
+        <button type="button" id="btn-del-cancel" data-i18n="Cancel">Cancel</button>
+        <button type="button" class="danger-solid" id="btn-del-confirm"></button>
+      </div>
+    </div>
   </div>
 </div>
 

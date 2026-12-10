@@ -120,7 +120,7 @@ func runWeb(args []string) int {
 
 	if !*noOpen {
 		go func() {
-			timer := time.NewTimer(1200 * time.Millisecond)
+			timer := time.NewTimer(500 * time.Millisecond)
 			defer timer.Stop()
 			select {
 			case <-timer.C:
