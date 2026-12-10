@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/xu/sqlo/internal/store"
+	"github.com/wangxu-dev/sqlo/internal/store"
 )
 
 func setupTestSQLite(t *testing.T) (string, *Engine) {

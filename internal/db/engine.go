@@ -16,7 +16,7 @@ import (
 	"github.com/jackc/pgx/v5/stdlib"
 	_ "modernc.org/sqlite"
 
-	"github.com/xu/sqlo/internal/store"
+	"github.com/wangxu-dev/sqlo/internal/store"
 )
 
 var returningPattern = regexp.MustCompile(`(?i)\breturning\b`)

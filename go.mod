@@ -1,4 +1,4 @@
-module github.com/xu/sqlo
+module github.com/wangxu-dev/sqlo
 
 go 1.25.5
 

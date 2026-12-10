@@ -9,8 +9,8 @@ import (
 
 	mcplib "github.com/mark3labs/mcp-go/mcp"
 
-	"github.com/xu/sqlo/internal/db"
-	"github.com/xu/sqlo/internal/store"
+	"github.com/wangxu-dev/sqlo/internal/db"
+	"github.com/wangxu-dev/sqlo/internal/store"
 )
 
 func TestMCPToolsAndCredentialSafety(t *testing.T) {

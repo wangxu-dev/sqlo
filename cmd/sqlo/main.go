@@ -15,10 +15,10 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/xu/sqlo/internal/db"
-	"github.com/xu/sqlo/internal/mcp"
-	"github.com/xu/sqlo/internal/store"
-	"github.com/xu/sqlo/internal/web"
+	"github.com/wangxu-dev/sqlo/internal/db"
+	"github.com/wangxu-dev/sqlo/internal/mcp"
+	"github.com/wangxu-dev/sqlo/internal/store"
+	"github.com/wangxu-dev/sqlo/internal/web"
 )
 
 var version = "dev"

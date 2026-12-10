@@ -10,8 +10,8 @@ import (
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
 
-	"github.com/xu/sqlo/internal/db"
-	"github.com/xu/sqlo/internal/store"
+	"github.com/wangxu-dev/sqlo/internal/db"
+	"github.com/wangxu-dev/sqlo/internal/store"
 )
 
 // Server exposes sqlo's 3 atomic MCP tools over stdio.

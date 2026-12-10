@@ -9,8 +9,8 @@ import (
 	"os"
 	"strings"
 
-	"github.com/xu/sqlo/internal/db"
-	"github.com/xu/sqlo/internal/store"
+	"github.com/wangxu-dev/sqlo/internal/db"
+	"github.com/wangxu-dev/sqlo/internal/store"
 )
 
 //go:embed assets
