@@ -38,7 +38,7 @@ jobs:
               -o "${STAGE}/sqlo${EXT}" ./cmd/sqlo
             cp LICENSE README.md "$STAGE/"
             if [ "$GOOS" = "windows" ]; then
-              (cd "$STAGE" && zip -q "../sqlo_${VERSION}_${GOOS}_${GOARCH}.zip" .)
+              (cd "$STAGE" && zip -q "../sqlo_${VERSION}_${GOOS}_${GOARCH}.zip" sqlo.exe LICENSE README.md)
             else
               tar -C "$STAGE" -czf "dist/sqlo_${VERSION}_${GOOS}_${GOARCH}.tar.gz" .
             fi
