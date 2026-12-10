@@ -1,31 +1,58 @@
 # sqlo
 
-Zero-daemon, single-binary (`CGO_ENABLED=0`) SQL MCP relay and local connection manager for PostgreSQL and SQLite.
+[简体中文](README.zh-CN.md)
 
-## Design
+**A zero-daemon, single-binary SQL MCP relay & permission gate for PostgreSQL and SQLite.**
 
-- **No background daemon**: `sqlo` runs on-demand via `stdio` for AI Agents; `sqlo web` runs a foreground UI (`127.0.0.1:8088`) and exits on `Ctrl+C`.
+## Why sqlo? (Vision)
+
+Most database MCP tools are either enterprise API gateways (requiring users, roles, API keys, and background daemons) or heavy desktop IDEs.
+
+**sqlo** is built for a simpler, personal workflow:
+
+- **Relay, not IDE**: Operating databases is the AI Agent's job. Modern LLMs already write better SQL (including `information_schema`, `pg_catalog`, `sqlite_master`, `PRAGMA`) than restricted wrapper tools. `sqlo` simply relays SQL and enforces safety.
+- **Zero daemon, zero ceremony**: No background service, no login, no RBAC, no telemetry. `sqlo` starts over `stdio` when your Agent needs it and exits when done; `sqlo web` opens a local UI on demand and stops on `Ctrl+C`.
+- **Engine-level safety, not regex**: Read-only is enforced by the database kernel itself (`default_transaction_read_only=on` + `BEGIN TRANSACTION READ ONLY` for PostgreSQL; `PRAGMA query_only(1)` for SQLite) — never fragile SQL string matching.
+- **Two clear modes**: `readonly` and `readwrite`. Split into `query` (always read-only, safe to auto-approve) and `execute` (write/DDL, only on `readwrite` connections).
+
+## Features
+
+- **Single binary (`CGO_ENABLED=0`)**: Pure Go with `pgx/v5` and `modernc.org/sqlite`.
 - **3 atomic MCP tools**:
-  - `list_connections`: lists configured connections (`id`, `driver`, `mode`, `description`, limits) — never exposes DSNs or credentials.
-  - `query`: runs read-only SQL enforced by the database engine (`BEGIN TRANSACTION READ ONLY` + `default_transaction_read_only=on` for PostgreSQL; `PRAGMA query_only(1)` for SQLite).
-  - `execute`: runs write / DDL SQL, only allowed when a connection is switched to `readwrite`.
-- **Live config sharing**: stores connections in `~/.config/sqlo/sqlo.db` (SQLite WAL mode, `0600`), so edits made in `sqlo web` take effect immediately for running `sqlo` stdio processes.
+  - `list_connections` — returns connection IDs, drivers, modes, and notes (never exposes DSNs or credentials).
+  - `query` — engine-enforced read-only SQL with timeout and row-limit protection.
+  - `execute` — write / DDL SQL, allowed only on `readwrite` connections (supports `RETURNING`).
+- **Embedded Web UI (`sqlo web`)**: Zero-build, bilingual (`zh`/`en`), light/dark adaptive connection manager with in-place connection testing and one-click MCP config copy.
+- **Live config sharing**: Stored in `~/.config/sqlo/sqlo.db` (SQLite WAL mode, `0600`), so changes made in `sqlo web` take effect immediately for running `sqlo` stdio sessions.
 
-## Build
+## Install
+
+### Download binary
+
+Grab the latest archive from [GitHub Releases](https://github.com/wangxu-dev/sqlo/releases) and place `sqlo` on your `PATH`.
+
+### Go install
 
 ```bash
-make build
-# outputs ./bin/sqlo
+go install github.com/wangxu-dev/sqlo/cmd/sqlo@latest
+```
+
+### Build from source
+
+```bash
+git clone https://github.com/wangxu-dev/sqlo.git
+cd sqlo
+make link   # builds ./bin/sqlo and symlinks to ~/.local/bin/sqlo
 ```
 
 ## Usage
 
 ```bash
-# Manage connections in foreground Web UI
-./bin/sqlo web
+# Manage connections in foreground Web UI (Ctrl+C to stop)
+sqlo web
 
-# Run MCP stdio server (default)
-./bin/sqlo
+# Run MCP server over stdio (default)
+sqlo
 ```
 
 ### MCP Client Config
@@ -34,8 +61,20 @@ make build
 {
   "mcpServers": {
     "sqlo": {
-      "command": "/path/to/sqlo"
+      "command": "sqlo"
     }
   }
 }
 ```
+
+### Environment Variables in DSN
+
+Use `${VAR_NAME}` in DSNs to avoid storing secrets in plaintext (literal `$` characters outside `${...}` are preserved):
+
+```text
+postgres://app:${DB_PASSWORD}@127.0.0.1:5432/mydb?sslmode=disable
+```
+
+## License
+
+[MIT](LICENSE)
